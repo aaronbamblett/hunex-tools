@@ -16,13 +16,13 @@ This is an unofficial fan project. It is not affiliated with HuneX.
 - a game, a patch, or a translation. It does not run the game.
 - a source of game data. The repository contains no game files, dumps, keys or extracted assets. You supply the files from a copy of a game you own.
 
-Work on a copy of the game's files, and do not edit the game's folder. The [guides](docs/guides/README.md) show each task step by step. The [engine opcode reference](docs/engine/README.md) describes the script opcodes of the HuneX VM as seen in two engine builds.
+Work on a copy of the game's files, and do not edit the game's folder. The [guides](docs/guides/README.md) show each task step by step. The [engine reference](docs/engine/README.md) explains how the engine works, with a page for each of 118 script commands, from three builds of the engine. If you want to translate a game, start with the [translation map](docs/engine/translation.md).
 
 ## Format status
 
 - **Read** means the crate parses the file.
 - **Write** means the crate writes files that its own reader accepts and that match the layout of the sample files.
-- **Verified in game** means the result was seen in the Steam release of Witch on the Holy Night on 2026-10-13.
+- **Verified in game** means the result was seen in the Steam release of Witch on the Holy Night in October and November 2026.
 - **Checked on sample files** means the result comes from running the crate on the sample files.
 - **Open** means the behavior is not yet tested in game.
 
@@ -35,7 +35,7 @@ Each row links to its format note, which gives the details and the open question
 | [LenZu streams](docs/formats/lenzu-format.md) | `hunex-lenzu` | Yes | Yes | Verified in game: literal-only and compressed output both load. |
 | [Script text (`.ctd`)](docs/formats/ctd-format.md) | `hunex-ctd` | Yes | Yes | Verified in game: an edited line of a different length displays, with a literal-only entry and a compressed one. |
 | [Background images (MZP, MZX0, HEP)](docs/formats/mzp-image-format.md) | `hunex-mzp`, `hunex-mzx`, `hunex-image` | Yes | Yes | Verified in game: a repainted static background displays cleanly. |
-| [Glyph tables and font atlases (`.ccit`)](docs/formats/ccit-format.md) | `hunex-ccit` | Yes | Yes | Verified in game: an edited atlas glyph displays and accented glyphs render. Open: edited glyph tables. |
+| [Glyph tables and font atlases (`.ccit`)](docs/formats/ccit-format.md) | `hunex-ccit` | Yes | Yes | Verified in game: an edited atlas glyph displays and accented glyphs render, and so do glyphs added to a table. |
 | [Audio (`.hw`, Ogg Vorbis)](docs/formats/hw-format.md) | `hunex-hw` | Yes | Yes | Verified in game: a converted Switch voice clip plays in place of a stock sound. |
 | [CompressedBG images (`.cbg`)](docs/formats/cbg-format.md) | `hunex-cbg` | Yes | Yes | Verified in game: a repainted title logo displays, alpha included. |
 | [Nintendo OPUS audio (Switch)](docs/formats/nintendo-opus-format.md) | `hunex-nopus` | Yes | Yes, and Ogg Opus remux | Checked on sample files: 507 files round-trip byte for byte. Verified in game indirectly, through the `.hw` test. Open: a rebuilt Nintendo OPUS file in game. |

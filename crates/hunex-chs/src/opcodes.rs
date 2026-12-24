@@ -10,7 +10,8 @@ pub struct OpcodeInfo {
     pub mnemonic: Option<&'static str>,
 }
 
-/// The 164 opcode ids (71 base opcodes and 93 commands), sorted by id.
+/// The 176 opcode ids the tools know (71 base opcodes and 105 commands), sorted by id.
+/// 158 are in the stock PC game; the 18 extension ids need an executable patched to add them.
 pub const OPCODES: &[OpcodeInfo] = &[
     OpcodeInfo {
         id: 0x000,
@@ -900,4 +901,35 @@ pub fn opcode_info(id: u32) -> Option<&'static OpcodeInfo> {
         .binary_search_by_key(&id, |info| info.id)
         .ok()
         .map(|index| &OPCODES[index])
+}
+
+const EXTENSION_IDS: &[u32] = &[
+    0x1C2, 0x25C, 0x25D, 0x25E, 0x25F, 0x260, 0x261, 0x262, 0x263, 0x264, 0x265, 0x266, 0x267,
+    0x268, 0x269, 0x26A, 0x271, 0x273,
+];
+
+/// Reports whether the stock PC game registers `id`. False for the extension ids and for ids
+/// that are not in `OPCODES`.
+pub fn is_stock_opcode(id: u32) -> bool {
+    opcode_info(id).is_some() && !EXTENSION_IDS.contains(&id)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{is_stock_opcode, OPCODES};
+
+    #[test]
+    fn stock_opcodes_are_classified() {
+        for id in [0x18, 0x240, 0x25B, 0x270, 0x272, 0x274, 0x3A1] {
+            assert!(is_stock_opcode(id), "0x{id:03X} should be stock");
+        }
+        for id in [0x1C2, 0x25C, 0x26A, 0x271, 0x273, 0xFFFF] {
+            assert!(!is_stock_opcode(id), "0x{id:03X} should not be stock");
+        }
+        let extensions = OPCODES
+            .iter()
+            .filter(|info| !is_stock_opcode(info.id))
+            .count();
+        assert_eq!(extensions, 18);
+    }
 }

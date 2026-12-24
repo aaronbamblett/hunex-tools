@@ -18,4 +18,4 @@ Some claims come from the engine's code or the game's data rather than from this
 
 T in an address is an offset in the Switch main module; S is a virtual address in Mahoyo's `WoH.exe`.
 
-[Animation tables](animation-table.md): the per-animation keyframe data the engine's evaluator reads. The current tools do not read or write it.
+[Animation tables](animation-table.md): the keyframe data that sprite animations play from. The current tools do not read or write it.

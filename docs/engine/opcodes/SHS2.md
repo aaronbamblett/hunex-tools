@@ -1,21 +1,45 @@
 # SHS2
 
+SHS2 stops the sine shake started by SHK2 (category 2) on one slot, or on every slot when the slot is negative. It takes effect at once, with no fade and no wait. Scripts use `_SHS2(-1)` to end a sine shake on every slot.
+
 Source spelling: `_SHS2(-1)`.
+
+The Tsukihime Switch build uses this command. [code] Stock WoH.exe has no SHS2 opcode.
+
+## Operands
+
+| Position | Meaning | Unit or values | Default |
+|---|---|---|---|
+| 0 | Slot | 0 to 39; negative clears all 40 slots; above 39 does nothing | 0 |
+
+## Using it
+
+Example: `_SHS2(-1);` stops every slot's sine shake in the second bank.
+
+Traps:
+
+- [code] A negative slot clears all 40 slots of the bank. A slot from 0 to 39 clears one slot.
+- [code] SHS2 stops category 2 and, because categories 2 and 3 share the second bank, it also clears any category-3 shake (SSW2) on the same slot. SSS2 clears the same bank.
+- [code] The command does not wait and makes no sound.
 
 ## Switch build
 
-[code] Handler T `0x8f120` parses slot (default 0) and calls `0x63450(slot,2)`. Slot >39 is ignored; any negative slot clears all 40 slots. It immediately clears bank 2, including a category-3 sway and its saved/live parameters, timers and displacement outputs, then continues dispatch. Categories 2 and 3 alias the second bank through T `0x235ed8`. This is a stop, not a wait for natural completion; no audio call.
+[code] The handler is T `0x8f120`. The slot defaults to 0. A slot above 39 returns without clearing. Otherwise the handler calls the stop helper T `0x63450` with category 2 (`mov w1,#2` at `0x8f178`) and returns 0.
+
+[code] The stop helper selects the bank by category through the table at T `0x235ed8`. Categories 2 and 3 both map to entry 1, the second bank (the table holds 0, 1, 1). The helper does not check which category wrote the record, so a category-2 stop clears a category-3 shake on the same slot.
+
+### Mahoyo Switch
+
+[code] The Mahoyo Switch build has no SHS2 dispatch.
 
 ## Steam build
 
-[code] Matching rewritten opcode `STQS` is `0x272`, S `0x140103e60`. It sets the stop request on Steam's single slot-quake state and returns zero. Negative slot broadcasts across 64 slots, rather than Switch's 40. Registration: S `0x140106909…0x140106917`.
-
-[data] Mahoyo: 295 call(s) (`raw/1_0.chs`, assembly-dump line 3933).
+[code] Stock WoH.exe has no SHS2 opcode. The nearest stock command is STQS (`0x272`), which sets a stop request on a slot. STQS takes one slot value and returns 0 without waiting (S `0x140103e60`). Steam keeps one shake state per slot, so the Switch two-bank behaviour does not carry over.
 
 ## Differences
 
-[code] Steam has one quake state per slot; Switch has two banks, with categories 2 and 3 sharing bank 2 (T `0x235ed8`, setter `0x632f0`). Steam scaling, finite-duration decay, broadcast eligibility and source fade controls differ (T `0x3e270`; S `0x1401455e0…0x140145d97`). [inferred] A translated effect can replace or clear another effect that should continue. These clear commands do not themselves wait; later completion waits need separate validation.
+[code] Switch clears the second bank of the slot. Steam's STQS clears the slot's single state. Switch's slot range is 0 to 39.
 
 ## Unverified
 
-[inferred] Start category 1 and category 2/3 together on a slot, issue SHS2, and observe that only bank 2, including a category-3 sway stops on Switch; compare the translated scene in Steam (T `0x63450`; S `0x140103e60`). Native update latency after a stop remains unmeasured.
+[inferred] Whether a category-3 shake on the same slot stops with SHS2 has not been checked in game.

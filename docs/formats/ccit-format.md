@@ -4,7 +4,7 @@
 
 The `hunex-ccit` crate reads and writes the glyph tables of the Steam release of Witch on the Holy Night. In the install they are 16 entries of `data00100.hfa`, and their atlases are `FONT_*.mzp` entries of the same archive. Each table is a LenZu stream (see [lenzu-format.md](lenzu-format.md)). The format has no official specification.
 
-Checked on sample files: all 16 tables rebuild byte for byte from their parsed form, and the atlas round trips are exact.
+Checked on sample files: all 20 tables rebuild byte for byte from their parsed form, and the atlas round trips are exact.
 
 ## Layout
 
@@ -59,7 +59,7 @@ Verified in game (2026-10-13):
 
 An edited atlas glyph displays in the Steam release.
 
-Open: a glyph table with inserted or changed records, and a table written with dense indices in code order. Whether the stored width is used as the pen advance, as opposed to the drawn width, is open.
+Verified in game: glyphs added to the end of the English tables display. Open: whether the stored width is used as the pen advance, as opposed to the drawn width.
 
 ## Known unknowns
 
