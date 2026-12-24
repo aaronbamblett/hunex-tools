@@ -1,21 +1,45 @@
 # SQS2
 
+SQS2 stops the random shake started by SQK2 (category 1). With a slot number it stops that slot; with a negative slot it stops every slot. It takes effect at once, with no fade and no wait. Scripts use `_SQS2(-1)` to end a broadcast shake.
+
 Source spelling: `_SQS2(-1)`.
+
+The Tsukihime Switch build uses this command. [code] Stock WoH.exe has no SQS2 opcode.
+
+## Operands
+
+| Position | Meaning | Unit or values | Default |
+|---|---|---|---|
+| 0 | Slot | 0 to 39; negative clears all 40 slots; above 39 does nothing | 0 |
+
+## Using it
+
+Example: `_SQS2(-1);` stops category 1 on every slot. `_SQS2(5);` stops it on slot 5 only.
+
+Traps:
+
+- [code] A negative slot clears all 40 slots of the bank. A slot from 0 to 39 clears one slot.
+- [code] The stop clears the first bank only. The second bank, used by SHK2 and SSW2, is left alone.
+- [code] The command does not wait and makes no sound.
 
 ## Switch build
 
-[code] Handler T `0x8ed10` parses slot (default 0) and calls `0x63450(slot,1)`. Slot >39 is ignored; any negative slot clears all 40 slots. It immediately clears bank 1 and its saved/live parameters, timers and displacement outputs, then continues dispatch. Categories 2 and 3 alias the second bank through T `0x235ed8`. This is a stop, not a wait for natural completion; no audio call.
+[code] Dispatch compares at T `0x791e0` and calls the handler T `0x8ed10` from `0x79514`. The slot defaults to 0 (`0x8ed54` to `0x8ed5c`). A slot above 39 returns without clearing (`0x8ed64`). Otherwise the handler calls the stop helper T `0x63450` with category 1 (`mov w1,#1` at `0x8ed68`) and returns 0.
+
+[code] The stop helper clears the bank of that category. For a negative slot it clears 40 slots; for a slot from 0 to 39 it clears one. Category 1 uses bank 0, the first bank (table at T `0x235ed8`, entry 0).
+
+### Mahoyo Switch
+
+[code] The Mahoyo Switch build has no SQS2 dispatch.
 
 ## Steam build
 
-[code] Matching rewritten opcode `STQS` is `0x272`, S `0x140103e60`. It sets the stop request on Steam's single slot-quake state and returns zero. Negative slot broadcasts across 64 slots, rather than Switch's 40. Registration: S `0x140106909…0x140106917`.
-
-[data] Mahoyo: 295 call(s) (`raw/1_0.chs`, assembly-dump line 3933).
+[code] Stock WoH.exe has no SQS2 opcode. The nearest stock command is STQS (`0x272`), which sets a stop request. STQS takes one slot value and returns 0 without waiting (S `0x140103e60`). A slot from 0 to 63 is accepted, and a negative slot runs the same stop over the list of records it finds. Steam keeps one shake state per slot, so the stop reaches the slot's single state rather than a category bank.
 
 ## Differences
 
-[code] Steam has one quake state per slot; Switch has two banks, with categories 2 and 3 sharing bank 2 (T `0x235ed8`, setter `0x632f0`). Steam scaling, finite-duration decay, broadcast eligibility and source fade controls differ (T `0x3e270`; S `0x1401455e0…0x140145d97`). [inferred] A translated effect can replace or clear another effect that should continue. These clear commands do not themselves wait; later completion waits need separate validation.
+[code] Switch clears a bank in the slot; Steam's STQS sets one stop request for the slot's single state. Switch's slot range is 0 to 39 and the stock opcode accepts 0 to 63.
 
 ## Unverified
 
-[inferred] Start category 1 and category 2/3 together on a slot, issue SQS2, and observe that only bank 1 stops on Switch; compare the translated scene in Steam (T `0x63450`; S `0x140103e60`). Native update latency after a stop remains unmeasured.
+[inferred] Whether the Steam STQS negative path stops every slot the Switch command would stop has not been compared in game.

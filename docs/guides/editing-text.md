@@ -1,6 +1,6 @@
 # Editing script text
 
-The game's script text is in the archive `data00200.hfa`. It holds four entries, one per language, and each entry is a `.ctd` file. This guide exports the English text, changes one line, imports it, and rebuilds the archive. The other languages stay unchanged.
+The game's script text is in the archive `data00200.hfa`. It holds five entries, one per language, and each entry is a `.ctd` file. This guide exports the English text, changes one line, imports it, and rebuilds the archive. The other languages stay unchanged.
 
 ## Prerequisites
 
@@ -35,10 +35,10 @@ hunex hfa unpack work/text/data00200.hfa -o work/text/unpacked
 Output:
 
 ```text
-unpacked 4 entries to work/text/unpacked
+unpacked 5 entries to work/text/unpacked
 ```
 
-The folder holds `script_text_en.ctd`, `script_text_ja.ctd`, `script_text_zc.ctd` and `script_text_zt.ctd`, and a manifest file.
+The folder holds `script_text_en.ctd`, `script_text_ja.ctd`, `script_text_ko.ctd`, `script_text_zc.ctd` and `script_text_zt.ctd`, and a manifest file.
 
 Do not add `--decompress` here. Pack compresses an entry that the manifest records as decompressed. If you unpack with `--decompress` and then import, pack refuses the file:
 
@@ -114,15 +114,16 @@ hunex hfa list work/text/data00200-edited.hfa
 Output:
 
 ```text
-packed 4 entries into work/text/data00200-edited.hfa
-4 entries
-   0     740579  lenzu  script_text_en.ctd
+packed 5 entries into work/text/data00200-edited.hfa
+5 entries
+   0     740537  lenzu  script_text_en.ctd
    1     895880  lenzu  script_text_ja.ctd
-   2     806325  lenzu  script_text_zc.ctd
-   3     810364  lenzu  script_text_zt.ctd
+   2     820961  lenzu  script_text_ko.ctd
+   3     806330  lenzu  script_text_zc.ctd
+   4     810364  lenzu  script_text_zt.ctd
 ```
 
-The size of the English entry depends on your text. The other three entries keep their sizes.
+The size of the English entry depends on your text. The other four entries keep their sizes.
 
 ## Check the result
 

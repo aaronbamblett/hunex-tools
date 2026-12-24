@@ -4,7 +4,7 @@
 
 The `hunex-ccit` crate reads and writes the glyph tables of the Steam release of Witch on the Holy Night. In the install they are 16 entries of `data00100.hfa`, and their atlases are `FONT_*.mzp` entries of the same archive. Each table is a LenZu stream (see [lenzu-format.md](lenzu-format.md)). The format has no official specification.
 
-Checked on sample files: all 16 tables rebuild byte for byte from their parsed form, and the atlas round trips are exact.
+Checked on sample files: all 20 tables rebuild byte for byte from their parsed form, and the atlas round trips are exact.
 
 ## Layout
 
@@ -59,12 +59,11 @@ Verified in game (2026-10-13):
 
 An edited atlas glyph displays in the Steam release.
 
-Open: a glyph table with inserted or changed records, and a table written with dense indices in code order. Whether the stored width is used as the pen advance, as opposed to the drawn width, is open.
+Verified in game, in a modified copy of the game: glyphs added to the end of the English regular table display. The space a glyph takes up on the line is its stored width less about 8.5 cell pixels, measured from runs of 15 and 21 added glyphs. To get an advance of `a` cell pixels, store `a + 8.5`.
 
 ## Known unknowns
 
 - Which of byte 13 or byte 14 is the depth in atlas headers. The crate reads byte 14 as the crop.
-- Whether the game accepts edited glyph tables.
-- Whether the advance is the stored width.
+- Whether the 8.5 pixels hold for fonts other than the English regular one.
 - The atlas mapping for the Japanese, Chinese and Traditional Chinese tables is checked by count only.
-- The bold set in rows 7 to 13 of each H00 atlas is not referenced by any table in the samples.
+- No table points at rows 7 to 13 of an atlas. They hold the outline for the glyphs in rows 0 to 6: the cell seven rows below a glyph is its outline. Draw both when you add a glyph.

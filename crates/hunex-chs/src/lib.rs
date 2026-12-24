@@ -49,7 +49,7 @@ mod source_tests;
 #[cfg(test)]
 mod tests;
 
-pub use opcodes::{opcode_info, OpcodeInfo, OPCODES};
+pub use opcodes::{is_stock_opcode, opcode_info, OpcodeInfo, OPCODES};
 pub use program::{
     EditError, Item, LabelId, LowerError, Operand, PoolEntry, Program, ProgramParts, StrId,
 };

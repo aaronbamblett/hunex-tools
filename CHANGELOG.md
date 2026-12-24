@@ -1,8 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
-- Fix ordered comparison opcodes (lt/le/gt/ge were mapped to the wrong Steam handlers).
+- New [engine reference](docs/engine/README.md). It covers 118 script commands, one page each: what the command does, its operands, and how it behaves in Tsukihime on Switch, Mahoyo on Switch and Mahoyo on Steam. Each claim is marked as read from code, read from game data, inferred, or taken from the knife engine.
+- New engine notes on [script dispatch](docs/engine/dispatch.md), [text and fonts](docs/engine/text-and-fonts.md), [easing curves](docs/engine/easing.md) and the [image registry](docs/engine/image-registry.md), and a [map for translators](docs/engine/translation.md).
+- New format note on [animation tables](docs/formats/animation-table.md), and texture format codes in the [Switch textures](docs/formats/switch-textures.md) note.
+- Fix ordered comparison opcodes (lt/le/gt/ge were mapped to the wrong Steam handlers). Scripts compiled with 0.2.0 that use an ordered comparison should be compiled again.
+- `hunex chs compile`: new recipes for `_TQST`, `_STRR`, `_SELA_SAVE`, `_FADW`, `_TSQK`, `_FCLT`, `_TMSQK`, `_TNOP`, `_TRDAS`, `_TSELS` and `_TSHK`. These opcodes require a patched executable. No such executable or patch is included.
+- `hunex-chs`: `is_stock_opcode` tells you whether an unmodified `WoH.exe` handles an opcode. The [opcode table](docs/formats/opcodes.md) has a matching "Stock game" column.
+- Checked against the Mahoyo update of 2026-12-23 (Steam build 27223256), which adds Korean. All 250 scripts convert to text and back byte for byte, and the text, font and image commands read the new Korean files.
+- Fix the font guide, which used the Japanese glyph table with the English atlases. It now uses `Font010000.ccit`, and explains the file names and how wide to make an added glyph.
+- Images: raise the canvas limit so that Tsukihime's panoramas and bordered 11200x7500 images load, and report invalid dimensions.
 
 ## 0.2.0
 

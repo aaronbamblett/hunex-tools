@@ -2,7 +2,7 @@
 
 ## Overview
 
-The `hunex-ctd` crate reads and writes the script text bodies of the Steam release of Witch on the Holy Night. In the install they are four entries of `data00200.hfa`, one per language, each stored as a LenZu stream. The format has no official specification.
+The `hunex-ctd` crate reads and writes the script text bodies of the Steam release of Witch on the Holy Night. In the install they are five entries of `data00200.hfa`, one per language, each stored as a LenZu stream. The format has no official specification.
 
 Checked on sample files: the 250 decompressed scripts refer to ids from `$000000` to `$024133` (23,879 distinct ids). The English text file has 24,134 lines.
 
@@ -36,7 +36,7 @@ Inside the text, a backslash is written as `\\`, a tab as `\t`, a CR as `\r` and
 - Changing a line's length is allowed by the format, because no offsets depend on it.
 - Inserting a line shifts the ids of every later line, so every later reference would name a different line. Replace a line in place instead.
 - Appending a line gives it the next id. No sample script refers to an id past the last line.
-- All four languages should keep the same line count, because the ids are shared positions.
+- All five languages should keep the same line count, because the ids are shared positions.
 
 ## What the game accepts
 
