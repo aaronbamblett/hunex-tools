@@ -68,5 +68,5 @@ S addresses are virtual addresses in the stock Steam `WoH.exe`.
 - [inferred] The name and factory default of the configuration halfword (`[0x35a5e0+0x5e]`) are not known.
 - [inferred] The meaning of the pending byte at `0x5b060` and of control word `0x9e63c8` is unresolved.
 - [inferred] Steam has no checked equivalent of the completion-gated skip. The `0x122` primitive does not query completion.
-- [inferred] The mode check, the row gate and the completion test were read with the disassembler. The prompt window renderer and the helper at `0x8fa50` were read in part only.
+- [inferred] The prompt window renderer and the helper at `0x8fa50` were read in part only.
 - [inferred] First-visit and completed-scene replay behaviour, with the same skip input, has not been compared on a Switch build.

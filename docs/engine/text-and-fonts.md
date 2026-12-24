@@ -38,7 +38,7 @@ Fonts on the Switch are not glyph tables. Each text style uses its own font file
 `data00200.hfa` has five entries: `script_text_en.ctd`, `script_text_ja.ctd`, `script_text_ko.ctd`, `script_text_zc.ctd` and `script_text_zt.ctd` [data]. The Korean one arrived with the update of 2026-12-23. Each is a LenZu stream of a UTF-8 body. The body has no header and no index. It is one line per id, each line followed by CRLF [data]. The shipped English table has 24,134 lines, and the scripts refer to 23,879 distinct ids [data].
 
 - The language in use is a number at S `0x1402df5b8`: 0 Japanese, 1 English, 2 Simplified Chinese, 3 Traditional Chinese [code]. With no save data the game started with 1 [data, seen in game].
-- Korean is probably number 4, since the Korean glyph tables use it [inferred].
+- Korean is probably number 4. The glyph tables number it 04, and the game's message file lists the languages in the order Japanese, English, Simplified Chinese, Traditional Chinese, Korean [inferred].
 - `hunex ctd export` writes one line per id, with `\\`, `\t`, `\r` and `\n` escaped [data]. `hunex ctd import` checks that the ids run in order from `$000000` and writes the LenZu stream [data]. See the [text-editing guide](../guides/editing-text.md).
 - A `.ctd` line may not contain a CR or an LF. Both are rejected on import [data].
 
@@ -48,7 +48,7 @@ The Steam engine draws text from `.ccit` glyph tables and `FONT_*.mzp` atlas pag
 
 - A table maps a glyph code to an index. The code is the character's UTF-8 bytes read as one big-endian integer [data].
 - A page holds 98 glyphs in a grid of 7 rows and 14 columns. Each cell is 73 pixels square. For index `n`, the page is `n / 98`, the column is `n % 14` and the row is `(n % 98) / 14` [data]. This grid was seen in game [data].
-- The stored width of a glyph is the drawn width. The engine treats it as the pen advance, so text is proportional by construction [inferred]. The stored x value is not used by the engine [data].
+- A glyph moves the pen on by its stored width less about 8.5 cell pixels, so text is proportional [data, seen in game]. The stored x value is not used by the engine [data].
 - A character that no table of its language holds does not render. `hunex font render` skips it and prints a message [data]. The in-game result of a missing glyph has not been observed [data].
 - The index must run from 0 to N-1 with no repeats, and the table must be sorted by code [data]. `hunex font export` writes one row per glyph, and `hunex font import` rebuilds the table from that file [data]. See the [font-editing guide](../guides/editing-fonts.md).
 - English story text draws with the table `Font010000.ccit`, and English italics with `Font010100.ccit` [data, seen in game]. The atlases are `FONT_en_H00` and `FONT_en_H01` for the regular style, and `FONT_en_italic_00` for italics [data]. An atlas can be exported to PNG and rebuilt with `hunex image from-png --like`.
@@ -59,12 +59,12 @@ Earlier translators report a trap: the Steam engine keeps a word whole only when
 
 ### Adding a glyph
 
-An added glyph works: characters added to the end of the two English tables, with their atlas cells drawn in, displayed in the Steam release [data, seen in game]. No `hunex` command reports which characters a text needs or which atlas cells are free, so these steps are done by hand.
+Adding glyphs works: characters added to the end of the English regular table, with their atlas cells drawn in, displayed in a modified copy of the Steam game [data, seen in game]. Adding to the italic table has not been checked in game. No `hunex` command reports which characters a text needs or which atlas cells are free, so these steps are done by hand.
 
 1. Find the characters the translated text uses that no table holds. `hunex font render` shows them as skipped.
 2. Choose a free index. The next index N is the simplest, because the indices must stay dense from 0 to N-1 [data].
 3. Find a blank cell for that index in an atlas page. Draw the letter in the cell in the top half of the page, and its outline in the matching cell in the bottom half [data]. Keep both inside the cell. Then rebuild the page with `hunex image from-png --like`.
-4. Add a row for the new character to the table export, and import the table again [data].
+4. Add a row for the new character to the table export, and import the table again. Store a width about 8.5 pixels more than the space the letter should take up [data].
 
 Every table the text can reach needs the character. For English that is the regular and the italic table.
 

@@ -76,7 +76,7 @@ Operands 0 to 19 mean the same as in [STCH](STCH.md), which runs the same Switch
 
 [inferred] Metadata differences (origin and logical size) can change `CC` anchoring. A Steam registry miss continues without those values. [inferred]
 
-[inferred] Reference inheritance and parent or clip behaviour need checking, even when a build compiles. Clip parity beyond the cases below has not been run in game.
+[inferred] Reference inheritance and parent or clip behaviour need checking, even when a build compiles.
 
 ## Usage
 

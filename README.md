@@ -35,7 +35,7 @@ Each row links to its format note, which gives the details and the open question
 | [LenZu streams](docs/formats/lenzu-format.md) | `hunex-lenzu` | Yes | Yes | Verified in game: literal-only and compressed output both load. |
 | [Script text (`.ctd`)](docs/formats/ctd-format.md) | `hunex-ctd` | Yes | Yes | Verified in game: an edited line of a different length displays, with a literal-only entry and a compressed one. |
 | [Background images (MZP, MZX0, HEP)](docs/formats/mzp-image-format.md) | `hunex-mzp`, `hunex-mzx`, `hunex-image` | Yes | Yes | Verified in game: a repainted static background displays cleanly. |
-| [Glyph tables and font atlases (`.ccit`)](docs/formats/ccit-format.md) | `hunex-ccit` | Yes | Yes | Verified in game: an edited atlas glyph displays and accented glyphs render, and so do glyphs added to a table. |
+| [Glyph tables and font atlases (`.ccit`)](docs/formats/ccit-format.md) | `hunex-ccit` | Yes | Yes | Verified in game: an edited atlas glyph displays and accented glyphs render, and so do glyphs added to the English regular table (in a modified copy of the game). |
 | [Audio (`.hw`, Ogg Vorbis)](docs/formats/hw-format.md) | `hunex-hw` | Yes | Yes | Verified in game: a converted Switch voice clip plays in place of a stock sound. |
 | [CompressedBG images (`.cbg`)](docs/formats/cbg-format.md) | `hunex-cbg` | Yes | Yes | Verified in game: a repainted title logo displays, alpha included. |
 | [Nintendo OPUS audio (Switch)](docs/formats/nintendo-opus-format.md) | `hunex-nopus` | Yes | Yes, and Ogg Opus remux | Checked on sample files: 507 files round-trip byte for byte. Verified in game indirectly, through the `.hw` test. Open: a rebuilt Nintendo OPUS file in game. |

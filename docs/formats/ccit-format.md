@@ -59,12 +59,12 @@ Verified in game (2026-10-13):
 
 An edited atlas glyph displays in the Steam release.
 
-Verified in game: glyphs added to the end of the English tables display. Open: whether the stored width is used as the pen advance, as opposed to the drawn width.
+Verified in game, in a modified copy of the game: glyphs added to the end of the English regular table display. The space a glyph takes up on the line is its stored width less about 8.5 cell pixels, measured from runs of 15 and 21 added glyphs. To get an advance of `a` cell pixels, store `a + 8.5`.
 
 ## Known unknowns
 
 - Which of byte 13 or byte 14 is the depth in atlas headers. The crate reads byte 14 as the crop.
 - Whether the game accepts edited glyph tables.
-- Whether the advance is the stored width.
+- Whether the 8.5 pixels hold for fonts other than the English regular one.
 - The atlas mapping for the Japanese, Chinese and Traditional Chinese tables is checked by count only.
 - The bold set in rows 7 to 13 of each H00 atlas is not referenced by any table in the samples.

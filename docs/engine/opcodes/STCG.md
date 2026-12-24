@@ -55,7 +55,5 @@ Source spelling: `_STCG(img0597)`.
 
 ## Unverified
 
-- The group gate: every entry shown so far is in group 0, so no `_RDST` gate id has been tested. [inferred]
-- Persistence: a clean exit and relaunch keeps the prologue's entries. A slot save and load is not separately checked. [inferred]
-- The Steam manager's on-disk format is not traced (S `0x140038310`), and the Switch bitset is not read back on Steam. [inferred]
-- The gate for a group other than 0 has not been run on Switch.
+- How a gallery entry in a group other than 0 is unlocked. [inferred]
+- How the Steam manager saves its list (S `0x140038310`). [inferred]

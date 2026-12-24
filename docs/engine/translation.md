@@ -70,7 +70,7 @@ Switch text is in `script_text.mrg`, scripts are in `allscr.mrg`, and UI text is
 Checks on files are marked [data]. Checks made in the running game also say "seen in game".
 
 - Steam text: an edited line of a different length was seen in game, both as a literal entry and as a compressed entry [data, seen in game]. An unchanged text file produces no output file, because `hfa pack --base` keeps untouched entries byte for byte [data].
-- Steam glyph tables: all 20 tables rebuild byte for byte from their parsed form, and the atlas round trip is exact [data]. An edited atlas glyph and the accented glyphs of the shipped English table displayed in the Steam release of Witch on the Holy Night [data, seen in game]. Glyphs added to the end of the English tables displayed too [data, seen in game].
+- Steam glyph tables: all 20 tables rebuild byte for byte from their parsed form, and the atlas round trip is exact [data]. An edited atlas glyph and the accented glyphs of the shipped English table displayed in the Steam release of Witch on the Holy Night [data, seen in game]. Glyphs added to the end of the English regular table displayed too, in a modified copy of the game [data, seen in game].
 - Steam images: `from-png --like` returns the original container byte for byte when the PNG is unchanged [data]. A repainted title logo with alpha displayed correctly [data, seen in game].
 - Steam archives: `hfa pack --base` rebuilt five archives with changed entry sizes, and the game ran them [data, seen in game]. Pack writes a whole archive. No command splices one entry in place [data].
 - Switch text: exporting the Tsukihime English pair and importing it back reproduces `script_text.mrg` byte for byte [data]. This has not been tried in a running Switch game [data].

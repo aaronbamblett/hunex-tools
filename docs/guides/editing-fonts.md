@@ -10,7 +10,7 @@ A table's name is `Font`, then two digits each for language, style and part:
 - Style: 00 regular, 01 italic, 02 a third font (atlases named `font3`).
 - Part, for the regular style: 00 is the Latin letters (atlases `H00` and `H01`), 01 is everything else (atlases `000` and up).
 
-Use a table only with the atlases of the same language and style. `Font000000.ccit` also holds Latin letters, but it is the Japanese set and does not match the English atlases.
+Use a table only with the atlases of the same language and style. `Font000000.ccit` also holds Latin letters, but it is the Japanese set: a serif font with wider spacing. Used with the English atlases, it spaces the letters wrongly.
 
 ## Prerequisites
 
@@ -104,6 +104,8 @@ hunex font: no glyph for U+4E2D, skipped
 
 An atlas is an image of palette indices. Convert it to PNG with `hunex image to-png`, edit the PNG, and rebuild it with `hunex image from-png --like`, as [Editing images](editing-images.md) describes. The palette order is handled for you.
 
-Verified in game: an edited atlas glyph displayed in the Steam release of Witch on the Holy Night, and accented glyphs rendered. Glyphs added to the end of the English regular and italic tables displayed too.
+Verified in game: an edited atlas glyph displayed in the Steam release of Witch on the Holy Night, and accented glyphs rendered. Glyphs added to the end of the English regular table displayed too, in a modified copy of the game. Adding to the italic table has not been checked in game.
+
+When you add a glyph, make its stored width about 8.5 pixels more than the space it should take up on the line. The game subtracts that much.
 
 Format details: [glyph table format note](../formats/ccit-format.md).

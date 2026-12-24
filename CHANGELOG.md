@@ -1,7 +1,5 @@
 # Changelog
 
-## Unreleased
-
 ## 0.3.0
 
 - New [engine reference](docs/engine/README.md). It covers 118 script commands, one page each: what the command does, its operands, and how it behaves in Tsukihime on Switch, Mahoyo on Switch and Mahoyo on Steam. Each claim is marked as read from code, read from game data, inferred, or taken from the knife engine.
@@ -11,7 +9,7 @@
 - `hunex chs compile`: new recipes for `_TQST`, `_STRR`, `_SELA_SAVE`, `_FADW`, `_TSQK`, `_FCLT`, `_TMSQK`, `_TNOP`, `_TRDAS`, `_TSELS` and `_TSHK`. These opcodes require a patched executable. No such executable or patch is included.
 - `hunex-chs`: `is_stock_opcode` tells you whether an unmodified `WoH.exe` handles an opcode. The [opcode table](docs/formats/opcodes.md) has a matching "Stock game" column.
 - Checked against the Mahoyo update of 2026-12-23 (Steam build 27223256), which adds Korean. All 250 scripts convert to text and back byte for byte, and the text, font and image commands read the new Korean files.
-- Fix the font guide, which used the Japanese glyph table with the English atlases. It now uses `Font010000.ccit` and explains the file names.
+- Fix the font guide, which used the Japanese glyph table with the English atlases. It now uses `Font010000.ccit`, and explains the file names and how wide to make an added glyph.
 - Images: raise the canvas limit so that Tsukihime's panoramas and bordered 11200x7500 images load, and report invalid dimensions.
 
 ## 0.2.0
