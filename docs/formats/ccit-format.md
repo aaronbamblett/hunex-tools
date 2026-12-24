@@ -64,7 +64,6 @@ Verified in game, in a modified copy of the game: glyphs added to the end of the
 ## Known unknowns
 
 - Which of byte 13 or byte 14 is the depth in atlas headers. The crate reads byte 14 as the crop.
-- Whether the game accepts edited glyph tables.
 - Whether the 8.5 pixels hold for fonts other than the English regular one.
 - The atlas mapping for the Japanese, Chinese and Traditional Chinese tables is checked by count only.
-- The bold set in rows 7 to 13 of each H00 atlas is not referenced by any table in the samples.
+- No table points at rows 7 to 13 of an atlas. They hold the outline for the glyphs in rows 0 to 6: the cell seven rows below a glyph is its outline. Draw both when you add a glyph.
